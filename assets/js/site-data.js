@@ -92,10 +92,10 @@ window.PORTFOLIO_DATA = {
         id: "ch-04",
         number: "04",
         indexLabel: "CHAPTER 04 / 05",
-        eyebrow: "CLIENT SYSTEMS & PROTOTYPES",
-        title: "FLAGSHIP CLIENT SYSTEMS.\nDEPLOYED & PRODUCTION-TESTED.",
-        description: "From mission-critical aviation training management systems and enterprise employee platforms to full-scale e-commerce storefronts and interactive prototypes.",
-        annotation: "CLIENT SYSTEMS: 2 // WEB APPS: 6 // FIGMA: 4 // TECH: PHP, MYSQL, JS",
+        eyebrow: "FEATURED SYSTEMS & 3D SHOWCASES",
+        title: "FLAGSHIP WEB PROJECTS.\nDEPLOYED & INTERACTIVE.",
+        description: "From an interactive 3D real-estate virtual tour and enterprise employee management platforms to e-commerce storefronts and Figma prototypes.",
+        annotation: "FEATURED: 2 // WEB APPS: 6 // FIGMA: 4 // TECH: THREE.JS, PHP, MYSQL",
         startFrame: 145,
         endFrame: 192,
         startProgress: 0.60,
@@ -178,7 +178,7 @@ window.PORTFOLIO_DATA = {
     editorialTitle: "Creating robust full-stack applications, database-driven systems, and thoughtful digital experiences.",
     leadParagraph: "I’m Harsh Kumar Jha, a full-stack web developer, frontend engineer, and UI/UX designer passionate about building database-backed management systems, responsive web applications, and interactive digital experiences. I combine clean frontend engineering with robust PHP and MySQL backend development, modern UI/UX principles, and AI-assisted workflows.",
     paragraphs: [
-      "With hands-on industry experience including six months at Digital Edge Solutions, a one-year web development internship at Travarsa Private Limited, and completing client management platforms for the Indian Coast Guard's Dornier Training Flight and Prince Security Services, I specialize in architecting database-driven workflows, role-based access systems, and intuitive user ergonomics.",
+      "With hands-on industry experience including six months at Digital Edge Solutions, a one-year web development internship at Travarsa Private Limited, and delivering production web projects such as the interactive 3D Skyline Homes showcase and Prince Security Services employee management platform, I specialize in architecting database-driven workflows, interactive frontend experiences, and intuitive user ergonomics.",
       "I leverage modern developer tooling, AI-assisted development (such as Antigravity and Codex), and rigorous debugging to take full-stack projects from concept and database schema through to production deployment and client delivery."
     ],
     pillars: [
@@ -278,33 +278,33 @@ window.PORTFOLIO_DATA = {
   // Featured Projects & Real Case Studies (with verified screenshots)
   projects: [
     {
-      id: "icg-dornier-flight-management",
-      title: "Indian Coast Guard — Dornier Training Flight Management System",
-      category: "Full-Stack Web Application / Aviation Training Management",
-      categoryFilter: "client",
-      year: "2024",
+      id: "skyline-homes-3d",
+      title: "Skyline Homes — Interactive 3D Real Estate Experience",
+      category: "Interactive 3D Web Application / Real Estate Showcase",
+      categoryFilter: "interactive",
+      year: "2026",
       status: "Completed",
-      role: "Full-Stack Web Developer",
+      role: "Full-Stack Web Developer & Creative Frontend Engineer",
       featured: true,
-      tagline: "Mission-critical aviation training management platform digitizing sortie assessments, flight logs, and syllabus progression for the Dornier Training Flight.",
-      summary: "A comprehensive web-based aviation training management platform developed for the Indian Coast Guard's Dornier Training Flight. The system digitizes training records, sortie assessments, syllabus tracking, flight-hour documentation, and trainee management workflows.",
-      techStack: ["PHP", "MySQL", "JavaScript", "HTML5", "CSS3"],
-      liveUrl: "https://dorniertrainingflight.princesecurityservices.in/",
-      screenshot: "assets/images/projects/project-dornier.svg",
-      accentColor: "#38bdf8",
+      tagline: "Luxury sea-facing residential showcase in Worli, Mumbai featuring a real-time Three.js walkthrough, AI concierge, floor plan & EMI tools, and live atmospheric lighting.",
+      summary: "An interactive 3D real-estate virtual tour and property showcase for Skyline Homes in Worli, Mumbai. Features a Three.js walkthrough across exterior, lobby, panoramic glass lift, 2 BHK residences, and balconies, paired with a guided film tour, AI concierge ('Tara'), time-of-day lighting slider, 2D floor plan & EMI calculator, and visit booking.",
+      techStack: ["Three.js", "WebGL", "JavaScript (ES6+)", "HTML5", "CSS3", "Post-Processing"],
+      liveUrl: "https://skyline-homes-xi.vercel.app/",
+      screenshot: "assets/images/projects/project-skyline-homes.jpg",
+      accentColor: "#d4af37",
       caseStudy: {
-        overview: "Developed as a flagship full-stack client project for the Indian Coast Guard's Dornier Training Flight, this platform digitizes and centralizes aviation training administration. It replaces manual paper-based sortie logging and syllabus evaluation sheets with an automated, secure, database-driven management platform.",
-        problem: "Aviation training conversion wings require rigorous accountability, detailed sortie grading across flight exercises, cumulative flight-hour tracking, and role-based validation. Manual logbooks and disparate spreadsheets created administrative friction, delayed progress reporting, and risked record fragmentation.",
+        overview: "Skyline Homes is an immersive 3D web application built for a luxury sea-facing residential tower in Worli, Mumbai. Instead of static image galleries, visitors step directly into a real-time WebGL environment to explore the tower exterior, lobby, panoramic glass lift, sea-facing 2 BHK apartments, and balconies with live pricing and view comparisons.",
+        problem: "Conventional real-estate websites rely on static brochures and pre-rendered galleries that fail to convey spatial flow, sea-view orientation, floor-level elevation differences, or surrounding neighborhood connectivity.",
         goals: [
-          "Trainee and training coordinator dashboards with distinct role-based permissions.",
-          "Digital sortie reports and structured grading workflows across specific flight exercises.",
-          "Training syllabus and exercise progression tracking with milestone verification.",
-          "Flight-hour logging and automated cumulative training progress monitoring.",
-          "Structured digital records, report management, and historical audit workflows."
+          "Deliver a smooth real-time 3D architectural walkthrough (WASD, drag-to-look, and mobile joystick) across exterior and interior zones.",
+          "Provide guided cinematic tours, dynamic time-of-day lighting transitions, and toggleable ambient audio.",
+          "Include interactive floor and wing selection (Sea-Facing, Metro Skyline, Central Park) with live pricing cards.",
+          "Integrate a built-in concierge assistant ('Tara' — English, Hindi, Hinglish), 2D architectural floor plan modal, EMI calculator, and private visit booking.",
+          "Surface nearby neighborhood connectivity landmarks (park, metro, hospital, police station, airport) and a dedicated Owner leads view."
         ],
-        solution: "Engineered a robust full-stack software architecture with modular PHP backend logic and a normalized MySQL relational database schema. Built role-based authentication, structured data validation, audit accountability, and an intuitive, responsive tactical interface with real-time flight calculations.",
-        challenges: "Architecting a granular exercise assessment data model capable of accommodating dynamic syllabus criteria, cumulative flight-hour aggregation, and strict data isolation across user tiers without external framework overhead.",
-        results: "Delivered a completed, production-ready aviation training management system that streamlines daily sortie evaluations, enforces accountability, and provides coordinators with instantaneous visibility into trainee progress."
+        solution: "Engineered with Three.js (r174) and modular ES6+ JavaScript, featuring GLTF/DRACO/Meshopt asset loading, RoomEnvironment lighting, and a lightweight 60 FPS EffectComposer post-processing pipeline (UnrealBloomPass, ACESFilmicToneMapping, FXAA, and VignetteShader) topped with a responsive glassmorphic HUD.",
+        challenges: "Balancing realistic architectural glazing, reflections, and bloom lighting with smooth frame rates across desktop and mobile browsers while keeping first-person controls, interactive doors, and modal workflows intuitive.",
+        results: "Shipped a live, interactive 3D real-estate experience on Vercel combining spatial exploration, financial planning tools, conversational assistance, and lead capture in a single web application."
       }
     },
     {
@@ -907,13 +907,13 @@ window.PORTFOLIO_DATA = {
     projects: [
       {
         id: "fl-01",
-        title: "Indian Coast Guard — Aviation Flight Management System",
-        clientType: "Indian Coast Guard (Dornier Training Flight) // Completed Client Project",
+        title: "Skyline Homes — Interactive 3D Real Estate Experience",
+        clientType: "Real Estate Showcase // Completed Live Project",
         status: "Completed",
         statusColor: "#34d399",
-        description: "Architected and delivered a web-based aviation training management platform digitizing sortie assessments, flight logs, syllabus progression, and role-based workflows.",
-        deliverables: ["Full-Stack Architecture", "PHP & MySQL Backend", "Sortie Evaluation Engine", "Trainee & Coordinator Dashboards"],
-        editableNote: "Production deployed client platform."
+        description: "Built an interactive 3D residential virtual tour in Three.js featuring exterior and interior walkthroughs, guided film tour, AI concierge ('Tara'), time-of-day lighting, 2D floor plan, EMI calculator, and visit booking.",
+        deliverables: ["Three.js & WebGL Scene", "Interactive 3D Walkthrough", "Floor Plan & EMI Tools", "Concierge & Booking Flow"],
+        editableNote: "Live deployed web application."
       },
       {
         id: "fl-02",

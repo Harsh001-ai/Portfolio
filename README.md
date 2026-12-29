@@ -10,8 +10,8 @@ A cinematic, interactive portfolio featuring production-grade full-stack client 
 
 ## 🌟 Key Features & Architectural Highlights
 
-### 1. Flagship Client Management Platforms
-* **Indian Coast Guard — Dornier Training Flight Management System**: Comprehensive web-based aviation training management platform digitizing training records, sortie assessments, syllabus tracking, flight-hour documentation, and trainee management workflows (PHP, MySQL, JavaScript, HTML5, CSS3).
+### 1. Flagship Web & Client Platforms
+* **Skyline Homes — Interactive 3D Real Estate Experience**: Real-time Three.js virtual tour and residential property showcase for Worli, Mumbai featuring exterior/interior walkthroughs, guided film tour, AI concierge ('Tara'), time-of-day lighting slider, 2D floor plan & EMI calculator, and visit booking ([Live](https://skyline-homes-xi.vercel.app/)).
 * **Prince Security Services — Employee Management System**: Enterprise employee management and administrative platform combining a corporate website with authenticated staff administration for profiles, attendance, leave, and payroll (PHP, MySQL, JavaScript, HTML5, CSS3, Bootstrap).
 
 ### 2. Dual Canvas Scroll-Linked Animation Sequences
