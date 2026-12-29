@@ -17,7 +17,7 @@
 .hero-scroll-container {
   position: relative;
   width: 100%;
-  height: 550vh; /* Generous scroll track distance for cinematic 240-frame pace */
+  height: 460vh; /* Tighter, high-engagement scroll pace for 240-frame sequence */
   background-color: #06070a;
 }
 
@@ -102,56 +102,89 @@
   user-select: none;
 }
 
-/* HUD Overlay Badges on Canvas */
+/* Subtle Corner HUD Telemetry (strictly contained to Hero canvas) */
 .canvas-hud-badge {
   position: absolute;
-  padding: 0.4rem 0.85rem;
-  background: rgba(8, 9, 12, 0.75);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border-subtle);
+  padding: 0.3rem 0.7rem;
+  background: rgba(6, 7, 10, 0.52);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-full);
   font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--text-secondary);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  color: rgba(226, 232, 240, 0.68);
   pointer-events: none;
   z-index: 20;
 }
 
 .canvas-hud-top-left {
-  top: 1.25rem;
-  left: 1.25rem;
+  top: 1rem;
+  left: 1rem;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
-.hud-pulse-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--accent-glow);
-  box-shadow: 0 0 8px var(--accent-glow);
-  animation: hudPulse 1.8s infinite;
+/* Non-Blocking Micro Loading Progress Indicator inside Hero HUD */
+.hero-stream-status {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.3rem 0.7rem;
+  background: rgba(6, 7, 10, 0.58);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  color: rgba(226, 232, 240, 0.72);
+  pointer-events: none;
+  z-index: 20;
+  transition: opacity 0.45s var(--ease-expo), transform 0.45s var(--ease-expo), visibility 0.45s;
 }
 
-@keyframes hudPulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.8); }
+.hero-stream-status.done {
+  opacity: 0;
+  transform: translateY(-4px);
+  visibility: hidden;
+}
+
+.hero-stream-track {
+  width: 48px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  display: inline-block;
+}
+
+.hero-stream-fill {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: var(--accent-glow);
+  transition: width 0.2s ease-out;
 }
 
 .canvas-hud-bottom-left {
-  bottom: 1.25rem;
-  left: 1.25rem;
+  bottom: 1rem;
+  left: 1rem;
   font-variant-numeric: tabular-nums;
 }
 
 .canvas-hud-bottom-right {
-  bottom: 1.25rem;
-  right: 1.25rem;
+  bottom: 1rem;
+  right: 1rem;
   font-variant-numeric: tabular-nums;
-  color: var(--accent-glow);
-  font-weight: 600;
+  color: rgba(56, 189, 248, 0.8);
+  font-weight: 500;
 }
 
 /* 
@@ -164,9 +197,13 @@
   flex-direction: column;
   justify-content: center;
   position: relative;
-  height: 100%;
-  max-height: 640px;
-  padding: 1.5rem 0;
+  height: auto;
+  max-height: none;
+  padding: 0.75rem 0;
+}
+
+.story-narrative-panel > * {
+  flex-shrink: 0;
 }
 
 /* Chapter Progress Strip */
@@ -236,39 +273,39 @@
 
 /* Dynamic Chapter Title */
 .chapter-title-wrap {
-  min-height: 110px;
-  display: flex;
-  align-items: flex-start;
-  margin-bottom: 1.25rem;
+  min-height: 0;
+  display: block;
+  margin-bottom: 1.15rem;
 }
 
 .chapter-title {
   font-family: var(--font-display);
-  font-size: var(--text-2xl);
+  font-size: clamp(1.65rem, 1.3rem + 1.25vw, 2.3rem);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.08;
   letter-spacing: -0.03em;
   color: #ffffff;
-  transition: opacity 0.3s cubic-bezier(0.2, 0, 0, 1), transform 0.3s cubic-bezier(0.2, 0, 0, 1);
-  white-space: pre-line;
+  transition: opacity 0.25s cubic-bezier(0.2, 0, 0, 1), transform 0.25s cubic-bezier(0.2, 0, 0, 1);
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .chapter-title.switching {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(10px);
 }
 
 /* Dynamic Chapter Description */
 .chapter-description-wrap {
-  min-height: 95px;
-  margin-bottom: 1.5rem;
+  min-height: 0;
+  margin-bottom: 1.35rem;
 }
 
 .chapter-description {
   font-size: var(--text-base);
   color: var(--text-secondary);
-  line-height: 1.7;
-  transition: opacity 0.3s cubic-bezier(0.2, 0, 0, 1), transform 0.3s cubic-bezier(0.2, 0, 0, 1);
+  line-height: 1.65;
+  transition: opacity 0.25s cubic-bezier(0.2, 0, 0, 1), transform 0.25s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .chapter-description.switching {
@@ -330,25 +367,46 @@
   box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
 }
 
-/* Chapter Action Container */
-.chapter-action-wrap {
+/* Persistent Hero CTA Pair */
+.hero-cta-row {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
 }
 
-/* Bottom Scroll Cue */
+.hero-btn-primary,
+.hero-btn-secondary {
+  padding: 0.7rem 1.35rem;
+  font-size: 0.825rem;
+}
+
+/* Subtle Scroll Cue */
 .hero-scroll-cue-wrap {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.5rem;
   font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--accent-glow);
-  letter-spacing: 0.05em;
+  font-size: 0.68rem;
+  color: rgba(148, 163, 184, 0.78);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-top: 1rem;
-  animation: cueBounce 2s infinite ease-in-out;
+  animation: cueBounce 2.2s infinite ease-in-out;
+}
+
+.hud-pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-glow);
+  opacity: 0.85;
+  animation: hudPulse 2s infinite;
+}
+
+@keyframes hudPulse {
+  0%, 100% { opacity: 0.9; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.85); }
 }
 
 @keyframes cueBounce {
@@ -443,7 +501,7 @@
  */
 @media screen and (max-width: 991px) {
   .hero-scroll-container {
-    height: 550vh; /* Consistent generous scroll track for smooth frame progression */
+    height: 460vh; /* Crisp scroll track pace on mobile/tablet without fatigue */
   }
 
   .hero-story-grid {

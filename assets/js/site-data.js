@@ -28,7 +28,7 @@ window.PORTFOLIO_DATA = {
     phone: "+91 6290177421",
     phoneFormatted: "+91 62901 77421",
     githubUrl: "https://github.com/Harsh001-aimy",
-    linkedinUrl: "https://www.linkedin.com/in/harsh-kumar-jha-0ab5a6318/",
+    linkedinUrl: "https://www.linkedin.com/in/harsh-kumar-jha-0ab5a6318",
     cvUrl: "assets/docs/Harsh-Kumar-Jha-CV.pdf",
     cvAvailable: true,
     portraitUrl: "assets/images/harsh-portrait.jpg",
@@ -51,7 +51,7 @@ window.PORTFOLIO_DATA = {
         number: "01",
         indexLabel: "CHAPTER 01 / 05",
         eyebrow: "HARSH KUMAR JHA // INTRODUCTION",
-        title: "FULL-STACK WEB DEVELOPER.\nDIGITAL CRAFTSMAN.",
+        title: "FULL-STACK WEB DEVELOPER. \nDIGITAL CRAFTSMAN.",
         description: "Welcome to my interactive workspace. Combining full-stack PHP/MySQL development with clean frontend engineering, modern UI/UX principles, and AI-assisted workflows, I build scalable web applications and management systems that work smoothly across all devices.",
         annotation: "STATUS: ONLINE // ROLE: FULL-STACK & UI/UX // PORTFOLIO: 2026",
         startFrame: 1,
@@ -65,7 +65,7 @@ window.PORTFOLIO_DATA = {
         number: "02",
         indexLabel: "CHAPTER 02 / 05",
         eyebrow: "DESIGN & DEVELOPMENT BALANCE",
-        title: "WHERE VISUAL FORM\nMEETS CLEAN CODE.",
+        title: "WHERE VISUAL FORM \nMEETS CLEAN CODE.",
         description: "Translating creative concepts from Figma into responsive, accessible web interfaces. Focused on visual hierarchy, fluid layouts, and intuitive user ergonomics.",
         annotation: "UI/UX: FIGMA // LAYOUT: CSS GRID & FLEX // PERFORMANCE: OPTIMIZED",
         startFrame: 49,
@@ -79,7 +79,7 @@ window.PORTFOLIO_DATA = {
         number: "03",
         indexLabel: "CHAPTER 03 / 05",
         eyebrow: "PRACTICAL EXPERIENCE",
-        title: "HANDS-ON LEARNING.\nTESTED IN PRODUCTION.",
+        title: "HANDS-ON LEARNING. \nTESTED IN PRODUCTION.",
         description: "Gained real-world industry experience as a Web Development Intern at Travarsa Private Limited, building responsive websites and receiving the Gold Medal of Excellence.",
         annotation: "INTERNSHIP: TRAVARSA PVT LTD // AWARD: GOLD MEDAL // COMPLETED: 2024",
         startFrame: 97,
@@ -93,7 +93,7 @@ window.PORTFOLIO_DATA = {
         number: "04",
         indexLabel: "CHAPTER 04 / 05",
         eyebrow: "FEATURED SYSTEMS & 3D SHOWCASES",
-        title: "FLAGSHIP WEB PROJECTS.\nDEPLOYED & INTERACTIVE.",
+        title: "FLAGSHIP WEB PROJECTS. \nDEPLOYED & INTERACTIVE.",
         description: "From an interactive 3D real-estate virtual tour and enterprise employee management platforms to e-commerce storefronts and Figma prototypes.",
         annotation: "FEATURED: 2 // WEB APPS: 6 // FIGMA: 4 // TECH: THREE.JS, PHP, MYSQL",
         startFrame: 145,
@@ -107,7 +107,7 @@ window.PORTFOLIO_DATA = {
         number: "05",
         indexLabel: "CHAPTER 05 / 05",
         eyebrow: "OPEN TO OPPORTUNITIES",
-        title: "READY TO COLLABORATE.\nLET'S BUILD TOGETHER.",
+        title: "READY TO COLLABORATE. \nLET'S BUILD TOGETHER.",
         description: "Available for frontend developer roles, creative team internships, and freelance client engagements worldwide. Step inside to explore my complete journey.",
         annotation: "FREELANCE: ACTIVE // LOCATION: INDIA / REMOTE // TIMEZONE: IST",
         cta: {
@@ -903,7 +903,7 @@ window.PORTFOLIO_DATA = {
   // Freelance Work Section — Currently Active
   freelance: {
     status: "CURRENTLY ACCEPTING ENQUIRIES",
-    intro: "Alongside my learning and development journey, I deliver full-stack client web systems and freelance projects, bringing ideas to life through robust PHP/MySQL architecture, responsive interfaces, and production-tested workflows.",
+    intro: "I partner with startups, businesses, and teams to take web products from Figma architecture and database design through to live production deployment.",
     projects: [
       {
         id: "fl-01",

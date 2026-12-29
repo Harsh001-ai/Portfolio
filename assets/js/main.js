@@ -59,25 +59,26 @@
     }, { passive: true });
 
     if (mobileToggleBtn && mobileNavDrawer) {
+      const setDrawerState = (open) => {
+        mobileNavDrawer.classList.toggle('open', open);
+        mobileToggleBtn.classList.toggle('open', open);
+        mobileNavDrawer.setAttribute('aria-hidden', String(!open));
+        mobileToggleBtn.setAttribute('aria-expanded', String(open));
+        document.body.style.overflow = open ? 'hidden' : '';
+      };
+
       mobileToggleBtn.addEventListener('click', () => {
-        const isOpen = mobileNavDrawer.classList.contains('open');
-        if (isOpen) {
-          mobileNavDrawer.classList.remove('open');
-          mobileToggleBtn.classList.remove('open');
-          document.body.style.overflow = '';
-        } else {
-          mobileNavDrawer.classList.add('open');
-          mobileToggleBtn.classList.add('open');
-          document.body.style.overflow = 'hidden';
-        }
+        setDrawerState(!mobileNavDrawer.classList.contains('open'));
       });
 
-      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-        link.addEventListener('click', () => {
-          mobileNavDrawer.classList.remove('open');
-          mobileToggleBtn.classList.remove('open');
-          document.body.style.overflow = '';
-        });
+      document.querySelectorAll('.mobile-nav-link, .mobile-nav-cta').forEach((link) => {
+        link.addEventListener('click', () => setDrawerState(false));
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileNavDrawer.classList.contains('open')) {
+          setDrawerState(false);
+        }
       });
     }
 
@@ -215,6 +216,7 @@
                 ${liveBadge}
               </div>
               <h3 class="project-title">${proj.title}</h3>
+              ${proj.role ? `<div class="project-role-line">${proj.role} &middot; ${proj.year}</div>` : ''}
               <p class="project-desc">${proj.summary}</p>
               <div class="project-tech-list">
                 ${techTags}
@@ -994,142 +996,83 @@
 
     gsap.registerPlugin(ScrollTrigger);
 
-    // Subtle reveals for editorial section headlines (skipping pinned canvas containers)
+    // Subtle, restrained editorial reveals (fade + slight Y translate, once)
     const editorialHeaders = document.querySelectorAll(
+      '.projects-section .section-badge-header, .projects-section .section-editorial-title, ' +
       '.about-section .section-badge-header, .about-section .about-headline, ' +
       '.experience-section .section-badge-header, .experience-section .section-editorial-title, ' +
-      '.achievements-section .section-badge-header, .achievements-section .section-editorial-title, ' +
-      '.projects-section .section-badge-header, .projects-section .section-editorial-title, ' +
-      '.skills-section .section-badge-header, .skills-section .section-editorial-title, ' +
       '.services-section .section-badge-header, .services-section .section-editorial-title, ' +
-      '.freelance-section .section-badge-header, .freelance-section .section-editorial-title, ' +
-      '.contact-section .section-badge-header, .contact-section .section-editorial-title'
+      '.contact-section .section-badge-header, .contact-section .contact-main-headline'
     );
 
     editorialHeaders.forEach((el) => {
       gsap.from(el, {
         scrollTrigger: {
           trigger: el,
+          start: 'top 90%',
+          once: true
+        },
+        opacity: 0,
+        y: 18,
+        duration: 0.55,
+        ease: 'power2.out',
+        immediateRender: false
+      });
+    });
+
+    // Staggered card groups (clean, snappy, never sluggish)
+    const staggerGroups = [
+      { container: '.about-pillars-grid', items: '.about-pillars-grid .pillar-card' },
+      { container: '#skillsTechGrid', items: '#skillsTechGrid .tech-card' },
+      { container: '#skillsDomainsGrid', items: '#skillsDomainsGrid .skills-domain-card' },
+      { container: '#experienceTimeline', items: '#experienceTimeline .timeline-card' },
+      { container: '#servicesGrid', items: '#servicesGrid .service-card' },
+      { container: '#freelanceProjectsGrid', items: '#freelanceProjectsGrid .freelance-project-card' }
+    ];
+
+    staggerGroups.forEach(({ container, items }) => {
+      const els = document.querySelectorAll(items);
+      if (els.length === 0) return;
+      gsap.from(els, {
+        scrollTrigger: {
+          trigger: container,
           start: 'top 88%',
-          toggleActions: 'play none none none'
+          once: true
         },
         opacity: 0,
-        y: 24,
-        duration: 0.65,
+        y: 18,
+        stagger: 0.06,
+        duration: 0.5,
         ease: 'power2.out',
         immediateRender: false
       });
     });
 
-    // About pillars stagger
-    const pillarCards = document.querySelectorAll('.about-pillars-grid .pillar-card');
-    if (pillarCards.length > 0) {
-      gsap.from(pillarCards, {
+    // Achievement highlight card
+    const awardCard = document.querySelector('.achievement-spotlight-card');
+    if (awardCard) {
+      gsap.from(awardCard, {
         scrollTrigger: {
-          trigger: '.about-pillars-grid',
-          start: 'top 85%',
-          toggleActions: 'play none none none'
+          trigger: awardCard,
+          start: 'top 88%',
+          once: true
         },
         opacity: 0,
-        y: 28,
-        stagger: 0.12,
-        duration: 0.7,
-        ease: 'power2.out',
-        immediateRender: false
-      });
-    }
-
-    // Experience timeline card & Achievement spotlight card
-    const spotlightCards = document.querySelectorAll('.timeline-card, .achievement-spotlight-card');
-    spotlightCards.forEach((card) => {
-      gsap.from(card, {
-        scrollTrigger: {
-          trigger: card,
-          start: 'top 86%',
-          toggleActions: 'play none none none'
-        },
-        opacity: 0,
-        y: 30,
-        duration: 0.75,
-        ease: 'power2.out',
-        immediateRender: false
-      });
-    });
-
-    // Skills competency domain cards stagger
-    const domainCards = document.querySelectorAll('.skills-domain-card');
-    if (domainCards.length > 0) {
-      gsap.from(domainCards, {
-        scrollTrigger: {
-          trigger: '#skillsDomainsGrid',
-          start: 'top 85%',
-          toggleActions: 'play none none none'
-        },
-        opacity: 0,
-        y: 25,
-        stagger: 0.1,
-        duration: 0.65,
-        ease: 'power2.out',
-        immediateRender: false
-      });
-    }
-
-    // "My Approach" philosophy card entrance
-    const approachCardEl = document.querySelector('.skills-approach-card');
-    if (approachCardEl) {
-      gsap.from(approachCardEl, {
-        scrollTrigger: {
-          trigger: '#skillsApproachCard',
-          start: 'top 85%',
-          toggleActions: 'play none none none'
-        },
-        opacity: 0,
-        y: 25,
-        duration: 0.65,
-        ease: 'power2.out',
-        immediateRender: false
-      });
-    }
-
-    // Tech skills grid stagger
-    const techCards = document.querySelectorAll('.tech-card');
-    if (techCards.length > 0) {
-      gsap.from(techCards, {
-        scrollTrigger: {
-          trigger: '#skillsTechGrid',
-          start: 'top 85%',
-          toggleActions: 'play none none none'
-        },
-        opacity: 0,
-        y: 25,
-        stagger: 0.08,
-        duration: 0.65,
-        ease: 'power2.out',
-        immediateRender: false
-      });
-    }
-
-    // Freelance cards stagger
-    const freelanceCards = document.querySelectorAll('.freelance-project-card');
-    if (freelanceCards.length > 0) {
-      gsap.from(freelanceCards, {
-        scrollTrigger: {
-          trigger: '#freelanceProjectsGrid',
-          start: 'top 85%',
-          toggleActions: 'play none none none'
-        },
-        opacity: 0,
-        y: 25,
-        stagger: 0.1,
-        duration: 0.7,
+        y: 20,
+        duration: 0.55,
         ease: 'power2.out',
         immediateRender: false
       });
     }
   }
 
-  // INITIALIZE ALL SYSTEMS
-  document.addEventListener('DOMContentLoaded', () => {
+  // INITIALIZE ALL SYSTEMS SYNCHRONOUSLY (eliminates hydration & clock flash)
+  function bootPortfolio() {
+    initLiveClock();
+    const yearEl = document.getElementById('copyrightYear');
+    if (yearEl && data.config.copyrightYear) {
+      yearEl.textContent = String(data.config.copyrightYear);
+    }
     initNavigation();
     initProjectFilters();
     renderProjects();
@@ -1144,8 +1087,19 @@
     initCvDownload();
     renderFaqs();
     initContactForm();
-    initLiveClock();
     initBackToTop();
-    initScrollAnimations();
-  });
+
+    // Deferred GSAP may finish right after DOMContentLoaded
+    if (typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
+      initScrollAnimations();
+    } else {
+      window.addEventListener('load', initScrollAnimations, { once: true });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootPortfolio);
+  } else {
+    bootPortfolio();
+  }
 })();
